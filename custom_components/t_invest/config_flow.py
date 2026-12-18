@@ -16,7 +16,7 @@ from .const import (
 
 
 class TInvestConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
-    """Handle the config flow for T-Invest."""
+    """Обработка подключения к Т-Инвестициям."""
 
     VERSION = 1
 
@@ -56,11 +56,11 @@ class TInvestConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         if user_input is not None:
             account_id = user_input[CONF_ACCOUNT_ID]
             account = next((a for a in self._accounts if a.get("id") == account_id), {})
-            title = account.get("name") or account.get("type") or "Brokerage account"
+            title = account.get("name") or account.get("type") or "Брокерский счёт"
             await self.async_set_unique_id(account_id)
             self._abort_if_unique_id_configured()
             return self.async_create_entry(
-                title=f"T-Invest — {title}",
+                title=f"Т-Инвестиции — {title}",
                 data={
                     "token": self._token,
                     CONF_ACCOUNT_ID: account_id,
@@ -71,8 +71,8 @@ class TInvestConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
         choices = {
             account["id"]: (
-                f'{account.get("name") or account.get("type") or "Account"} '
-                f'({account.get("status", "status unknown")})'
+                f'{account.get("name") or account.get("type") or "Счёт"} '
+                f'({account.get("status", "статус неизвестен")})'
             )
             for account in self._accounts
             if account.get("id")
@@ -84,7 +84,7 @@ class TInvestConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
 
 class TInvestOptionsFlow(config_entries.OptionsFlow):
-    """Handle options for an existing T-Invest entry."""
+    """Настройки интеграции Т-Инвестиции."""
 
     def __init__(self, config_entry):
         self.config_entry = config_entry
