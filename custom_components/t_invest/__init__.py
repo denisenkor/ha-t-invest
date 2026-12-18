@@ -14,7 +14,7 @@ _LOGGER = logging.getLogger(__name__)
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
-    """Set up a T-Invest account."""
+    """Настроить счёт Т-Инвестиции."""
     api = TInvestApi(entry.data["token"], async_get_clientsession(hass))
     currency = entry.options.get(
         CONF_CURRENCY, entry.data.get(CONF_CURRENCY, DEFAULT_CURRENCY)
@@ -29,7 +29,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     coordinator = DataUpdateCoordinator(
         hass,
         _LOGGER,
-        name="T-Invest portfolio",
+        name="Портфель Т-Инвестиции",
         update_method=async_update_data,
         update_interval=timedelta(seconds=UPDATE_INTERVAL),
     )
@@ -41,7 +41,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
-    """Unload a T-Invest account."""
+    """Выгрузить счёт Т-Инвестиции."""
     unload_ok = await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
     if unload_ok:
         hass.data[DOMAIN].pop(entry.entry_id)
@@ -49,5 +49,5 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
 
 async def async_reload_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
-    """Reload the integration when options change."""
+    """Перезагрузить интеграцию при изменении настроек."""
     await hass.config_entries.async_reload(entry.entry_id)
