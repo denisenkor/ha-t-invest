@@ -10,29 +10,29 @@ from .const import CONF_ACCOUNT_ID, CONF_ACCOUNT_NAME, CONF_CURRENCY, DEFAULT_CU
 
 
 async def async_setup_entry(hass, entry: ConfigEntry, async_add_entities):
-    """Set up T-Invest portfolio sensors."""
+    """Создать датчики портфеля Т-Инвестиции."""
     coordinator = hass.data[DOMAIN][entry.entry_id]
     currency_code = entry.options.get(
         CONF_CURRENCY, entry.data.get(CONF_CURRENCY, DEFAULT_CURRENCY)
     )
     async_add_entities([
         TInvestSensor(
-            coordinator, entry, "total", "Portfolio value",
+            coordinator, entry, "total", "Стоимость портфеля",
             "totalAmountPortfolio", currency_code, "money"
         ),
         TInvestSensor(
-            coordinator, entry, "daily", "Daily change",
+            coordinator, entry, "daily", "Изменение за день",
             "dailyYield", currency_code, "money"
         ),
         TInvestSensor(
-            coordinator, entry, "daily_percent", "Daily change",
+            coordinator, entry, "daily_percent", "Изменение за день",
             "dailyYieldRelative", "%", "quotation"
         ),
     ])
 
 
 class TInvestSensor(CoordinatorEntity, SensorEntity):
-    """Representation of a T-Invest portfolio metric."""
+    """Датчик показателя брокерского портфеля."""
 
     _attr_has_entity_name = True
     _attr_state_class = SensorStateClass.MEASUREMENT
@@ -51,9 +51,9 @@ class TInvestSensor(CoordinatorEntity, SensorEntity):
         self._attr_icon = "mdi:wallet" if key == "total" else "mdi:chart-line"
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, entry.data[CONF_ACCOUNT_ID])},
-            name=f"T-Invest — {entry.data.get(CONF_ACCOUNT_NAME, 'Portfolio')}",
-            manufacturer="T-Bank",
-            model="Brokerage portfolio",
+            name=f"Т-Инвестиции — {entry.data.get(CONF_ACCOUNT_NAME, 'Портфель')}",
+            manufacturer="Т-Банк",
+            model="Брокерский портфель",
         )
 
     @property
@@ -66,8 +66,8 @@ class TInvestSensor(CoordinatorEntity, SensorEntity):
     @property
     def extra_state_attributes(self):
         return {
-            "account_id": self.entry.data.get(CONF_ACCOUNT_ID),
-            "currency": self.entry.options.get(
+            "идентификатор_счёта": self.entry.data.get(CONF_ACCOUNT_ID),
+            "валюта": self.entry.options.get(
                 CONF_CURRENCY, self.entry.data.get(CONF_CURRENCY, DEFAULT_CURRENCY)
             ),
         }
