@@ -14,13 +14,13 @@ MARKET_UPDATE_INTERVAL = 300
 INDEX_URL = (
     f"{MOEX_BASE}/engines/stock/markets/index/securities.json"
     "?iss.meta=off&iss.only=marketdata"
-    "&marketdata.columns=SECID,BOARDID,LAST,UPDATETIME"
+    "&marketdata.columns=SECID,BOARDID,CURRENTVALUE,UPDATETIME"
 )
 CNY_URL = (
     f"{MOEX_BASE}/engines/currency/markets/selt/boards/CETS/"
     "securities/CNYRUB_TOM.json"
     "?iss.meta=off&iss.only=marketdata"
-    "&marketdata.columns=SECID,BOARDID,LAST,UPDATETIME"
+    "&marketdata.columns=SECID,BOARDID,CURRENTVALUE,UPDATETIME"
 )
 
 
@@ -66,7 +66,7 @@ async def _get_moex_indices(session: aiohttp.ClientSession) -> dict:
     for symbol, key in (("IMOEX", "imoex"), ("RTSI", "rtsi")):
         row = next((item for item in rows if item.get("SECID") == symbol), None)
         if row:
-            result[key] = _number(row.get("LAST"))
+            result[key] = _number(row.get("CURRENTVALUE", row.get("LAST")) )
             result[f"{key}_updated"] = row.get("UPDATETIME")
     return result
 
