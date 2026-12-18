@@ -9,7 +9,7 @@ from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, Upda
 from .api import TInvestApi, TInvestApiError
 from .const import CONF_ACCOUNT_ID, CONF_CURRENCY, DEFAULT_CURRENCY, DOMAIN, UPDATE_INTERVAL
 
-PLATFORMS = ["sensor"]
+PLATFORMS = ["sensor", "button"]
 _LOGGER = logging.getLogger(__name__)
 
 
