@@ -2,18 +2,11 @@ from __future__ import annotations
 
 from homeassistant.components.sensor import SensorEntity, SensorStateClass
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import CURRENCY_EUR, CURRENCY_RUB, CURRENCY_USD
 from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .api import money_value, quotation_value
 from .const import CONF_ACCOUNT_ID, CONF_ACCOUNT_NAME, CONF_CURRENCY, DEFAULT_CURRENCY, DOMAIN
-
-CURRENCY_MAP = {
-    "RUB": CURRENCY_RUB,
-    "USD": CURRENCY_USD,
-    "EUR": CURRENCY_EUR,
-}
 
 
 async def async_setup_entry(hass, entry: ConfigEntry, async_add_entities):
@@ -22,15 +15,14 @@ async def async_setup_entry(hass, entry: ConfigEntry, async_add_entities):
     currency_code = entry.options.get(
         CONF_CURRENCY, entry.data.get(CONF_CURRENCY, DEFAULT_CURRENCY)
     )
-    currency_unit = CURRENCY_MAP[currency_code]
     async_add_entities([
         TInvestSensor(
             coordinator, entry, "total", "Portfolio value",
-            "totalAmountPortfolio", currency_unit, "money"
+            "totalAmountPortfolio", currency_code, "money"
         ),
         TInvestSensor(
             coordinator, entry, "daily", "Daily change",
-            "dailyYield", currency_unit, "money"
+            "dailyYield", currency_code, "money"
         ),
         TInvestSensor(
             coordinator, entry, "daily_percent", "Daily change",
