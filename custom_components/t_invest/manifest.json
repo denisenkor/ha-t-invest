@@ -1,6 +1,6 @@
 {
   "domain": "t_invest",
-  "name": "T-Invest",
+  "name": "Т-Инвестиции",
   "codeowners": [],
   "config_flow": true,
   "documentation": "https://developer.tbank.ru/invest/intro/intro",
