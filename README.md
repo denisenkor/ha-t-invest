@@ -1,31 +1,32 @@
-# T-Invest for Home Assistant
+# Т-Инвестиции для Home Assistant
 
-Unofficial custom integration for monitoring a T-Invest brokerage portfolio through the official T-Invest REST API.
+Неофициальная интеграция для Home Assistant, которая получает данные брокерского портфеля через официальный REST API Т-Инвестиции.
 
-## Features
+## Возможности
 
-- Authenticate with a read-only API token.
-- Discover brokerage accounts available to the token.
-- Select an account and reporting currency (RUB, USD, EUR).
-- Create sensors for portfolio value and daily change in money and percent.
-- Refresh portfolio data every 5 minutes.
+- Подключение с помощью API-токена с правами только на чтение.
+- Автоматическое получение списка доступных брокерских счетов.
+- Выбор счёта и валюты отображения портфеля (RUB, USD, EUR).
+- Датчики стоимости портфеля, изменения стоимости за день в денежном выражении и процентах.
+- Автоматическое обновление данных каждые 5 минут.
+- Кнопка для принудительного обновления данных в любой момент.
 
-## Manual installation
+## Установка вручную
 
-1. Copy the `custom_components/t_invest` directory from this repository into the `custom_components` directory in your Home Assistant configuration.
-2. Restart Home Assistant.
-3. Open **Settings → Devices & services → Add integration**.
-4. Search for **T-Invest**.
-5. Enter your read-only API token, choose the reporting currency, and select the brokerage account.
+1. Скопируйте папку `custom_components/t_invest` из этого репозитория в каталог `custom_components` вашей конфигурации Home Assistant.
+2. Перезапустите Home Assistant.
+3. Откройте **Настройки → Устройства и службы → Добавить интеграцию**.
+4. Найдите **Т-Инвестиции**.
+5. Введите API-токен только для чтения, выберите валюту и брокерский счёт.
 
-## Security
+## Безопасность
 
-Enter the API token only in the Home Assistant integration setup. Never publish your token, backups, or diagnostic logs containing credentials.
+Вводите API-токен только в форме настройки интеграции Home Assistant. Не публикуйте токен, резервные копии и диагностические журналы, содержащие учётные данные.
 
-## Development status
+## Статус разработки
 
-This is an early development release (0.1.0). It has not yet been validated against a live brokerage account in Home Assistant. Feedback and bug reports are welcome.
+Это ранняя версия интеграции (0.1.0). Работа пока не проверена на реальном брокерском счёте в Home Assistant. Сообщения об ошибках и предложения приветствуются.
 
-## Disclaimer
+## Отказ от ответственности
 
-This is an unofficial community project and is not affiliated with, endorsed by, or supported by T-Bank.
+Это неофициальный проект сообщества. Он не связан с Т-Банком, не одобрен и не поддерживается Т-Банком.
