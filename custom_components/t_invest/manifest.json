@@ -1,0 +1,10 @@
+{
+  "domain": "t_invest",
+  "name": "T-Invest",
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://developer.tbank.ru/invest/intro/intro",
+  "iot_class": "cloud_polling",
+  "version": "0.1.0",
+  "requirements": []
+}

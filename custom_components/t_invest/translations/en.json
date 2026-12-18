@@ -1,0 +1,38 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to T-Invest",
+        "description": "Enter a read-only T-Invest API token and choose the portfolio currency.",
+        "data": {
+          "token": "Read-only API token",
+          "currency": "Portfolio currency"
+        }
+      },
+      "account": {
+        "title": "Select brokerage account",
+        "description": "Choose the account to monitor.",
+        "data": {
+          "account_id": "Account"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect or authenticate. Check the token and try again.",
+      "no_accounts": "No accounts are available for this token."
+    },
+    "abort": {
+      "already_configured": "This brokerage account is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "T-Invest options",
+        "data": {
+          "currency": "Portfolio currency"
+        }
+      }
+    }
+  }
+}
