@@ -20,7 +20,7 @@ CNY_URL = (
     f"{MOEX_BASE}/engines/currency/markets/selt/boards/CETS/"
     "securities/CNYRUB_TOM.json"
     "?iss.meta=off&iss.only=marketdata"
-    "&marketdata.columns=SECID,BOARDID,CURRENTVALUE,UPDATETIME"
+    "&marketdata.columns=SECID,BOARDID,LAST,UPDATETIME"
 )
 
 
