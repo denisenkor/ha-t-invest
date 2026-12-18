@@ -4,11 +4,11 @@ import aiohttp
 
 
 class TInvestApiError(Exception):
-    """Raised when the T-Invest API request fails."""
+    """Ошибка при обращении к API Т-Инвестиции."""
 
 
 class TInvestApi:
-    """Small async client for the T-Invest REST proxy."""
+    """Асинхронный клиент REST API Т-Инвестиции."""
 
     def __init__(self, token: str, session: aiohttp.ClientSession):
         self.session = session
@@ -37,7 +37,7 @@ class TInvestApi:
                         message = str(data)
                     raise TInvestApiError(f"HTTP {response.status}: {message}")
                 if not isinstance(data, dict):
-                    raise TInvestApiError("The API returned an unexpected response.")
+                    raise TInvestApiError("API вернул ответ в неожиданном формате.")
                 if data.get("code") and data.get("message"):
                     raise TInvestApiError(data["message"])
                 return data
@@ -56,7 +56,7 @@ class TInvestApi:
 
 
 def money_value(value: dict | None) -> float | None:
-    """Convert T-Invest MoneyValue or Quotation to a float."""
+    """Преобразовать денежное значение API в число с плавающей точкой."""
     if not value:
         return None
     try:
