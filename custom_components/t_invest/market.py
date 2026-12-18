@@ -93,6 +93,7 @@ async def _get_cbr_rates(session: aiohttp.ClientSession) -> dict:
         response.raise_for_status()
         xml_data = await response.text()
     root = ET.fromstring(xml_data)
+    rate_date = root.attrib.get("Date")
     result = {}
     for item in root.findall("Valute"):
         code = item.findtext("CharCode")
@@ -102,6 +103,7 @@ async def _get_cbr_rates(session: aiohttp.ClientSession) -> dict:
         value = _number(item.findtext("Value"))
         if nominal and value is not None:
             result[code.lower()] = value / nominal
+            result[f"{code.lower()}_updated"] = rate_date
     if "usd" not in result or "eur" not in result:
         raise MarketDataError("Банк России не вернул курсы USD и EUR.")
     return result
