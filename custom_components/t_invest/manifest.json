@@ -5,6 +5,6 @@
   "config_flow": true,
   "documentation": "https://developer.tbank.ru/invest/intro/intro",
   "iot_class": "cloud_polling",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "requirements": []
 }
