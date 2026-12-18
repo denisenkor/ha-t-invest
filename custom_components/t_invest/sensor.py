@@ -66,8 +66,8 @@ class TInvestSensor(CoordinatorEntity, SensorEntity):
     @property
     def extra_state_attributes(self):
         return {
-            "идентификатор_счёта": self.entry.data.get(CONF_ACCOUNT_ID),
-            "валюта": self.entry.options.get(
+            "account_id": self.entry.data.get(CONF_ACCOUNT_ID),
+            "currency": self.entry.options.get(
                 CONF_CURRENCY, self.entry.data.get(CONF_CURRENCY, DEFAULT_CURRENCY)
             ),
         }
